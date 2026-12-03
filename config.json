@@ -7,8 +7,8 @@
 		"de" : "HD Mod"
 	},
 	"description" : {
-		"en" : "Mod for high resolution textures",
-		"de" : "Mod für hochauflösende Texturen"
+		"en" : "Mod for high resolution textures. Requires Mod Manager 1.5 or newer.",
+		"de" : "Mod für hochauflösende Texturen. Benötigt Mod Manager 1.5 oder neuer."
 	},
 	
 	"links" : {
@@ -126,6 +126,31 @@
 				"id" : "GROUND_TEXTURES",
 				"value" : true
 			}
+		}
+	],
+	
+	"binaryPatches" : [
+		{
+			"id" : "mask-blend-256",
+			"file" : "$gameExe",
+			"description" : {
+				"en" : "Ground mask blend loop: 64x64 -> 256x256 (needed for the high resolution ground transitions)",
+				"de" : "Masken-Mischschleife für Bodenübergänge: 64x64 -> 256x256"
+			},
+			"condition" : {
+				"type" : "variable",
+				"id" : "GROUND_TEXTURES",
+				"value" : true
+			},
+			"edits" : [
+				{
+					"find" : "C7 45 DC 00 10 00 00",
+					"replace" : "?? ?? ?? 00 00 01 00",
+					"count" : 1,
+					"section" : ".text",
+					"anchor" : { "string" : "ground/Msk_%c%c%c%c01.tga", "before" : 0, "after" : 1024 }
+				}
+			]
 		}
 	]
 }
