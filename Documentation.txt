@@ -18,7 +18,7 @@ The script .tools/upscale.py does all steps above in one go:
    model: remacri-4x.param/.bin from https://github.com/upscayl/upscayl/tree/main/resources/models,
    copy both into the "models" folder of realesrgan-ncnn-vulkan)
 - alpha channel: bicubic upscale of the original alpha
-- x8/x16: several x4 passes, then downscaled to the target size
+- x8/x16: several x4 passes (x8 is then downscaled from x16)
 - --base/--region: replaces only a part of an existing HD texture (e.g. a translated sign),
   so the rest of the texture stays identical to the other languages
 Run "python .tools/upscale.py -h" for usage (needs Python 3 with Pillow).

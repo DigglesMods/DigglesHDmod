@@ -16,7 +16,7 @@ Examples:
   # whole texture, x4 (256 -> 1024)
   python .tools/upscale.py Game/Data/Texture/m256/foo.tga Data/Texture/m256/foo.tga
 
-  # super HD, x8 (two x4 passes, then downscaled to x8)
+  # super HD, x8 (two x4 passes = x16, then downscaled to x8)
   python .tools/upscale.py --scale 8 orig.tga Data_superHD/Texture/m256/foo.tga
 
   # replace only a region (original pixel coords) inside an existing HD texture,
