@@ -11,6 +11,32 @@ Usually x4 scale factor used but in some cases x8 or even x16 used. (e.g. for ba
 6) Save as final texture
 7) Profit
 
+New and replaced textures are made with the free Real-ESRGAN instead of Gigapixel.
+The script .tools/upscale.py does all steps above in one go:
+- colour channels: realesrgan-ncnn-vulkan with model remacri-4x
+  (program: https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0, needs a Vulkan capable GPU;
+   model: remacri-4x.param/.bin from https://github.com/upscayl/upscayl/tree/main/resources/models,
+   copy both into the "models" folder of realesrgan-ncnn-vulkan)
+- alpha channel: bicubic upscale of the original alpha
+- x8/x16: several x4 passes (x8 is then downscaled from x16)
+- --base/--region: replaces only a part of an existing HD texture (e.g. a translated sign),
+  so the rest of the texture stays identical to the other languages
+Run "python .tools/upscale.py -h" for usage (needs Python 3 with Pillow).
+Model comparison on small text (poster "Brain Damage", sign "Hallo Mami", December 2026):
+remacri-4x was clearly best; realesrgan-x4plus, ultrasharp-4x, high-fidelity-4x, digital-art-4x
+and 4xNomos8kSC broke letters, realesrgan-x4plus-anime smeared them. Other models can be
+tried with --model (any ncnn model in the models folder).
+
+Language specific textures:
+Textures with text (signs, posters, labels, logos) must never be put into Data or directly
+into Data_superHD/Texture, only into Data_de, Data_en and Data_ru. The mod manager copies the
+folders alphabetically (Data, Data_de, Data_en, Data_ru, Data_superHD), so a file in Data or
+Data_superHD would overwrite or be overwritten by the language version.
+Super HD versions of such textures go into Data_superHD/Data_de, Data_superHD/Data_en and
+Data_superHD/Data_ru. These folders are only visited if Super HD is enabled and are then
+filtered by the language setting (see config.json), so every language needs its own file.
+Use the original texture of the matching game language as source.
+
 Folders m032-m256 contains unique textures happened to be the biggest in the original files.
 E.g. if Dragon texture exist in original m256, m128 and m64, in this repository it will be only in m256 folder
 

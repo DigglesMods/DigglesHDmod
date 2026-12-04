@@ -119,6 +119,33 @@
 			}
 		},
 		{
+			"type" : "data",
+			"path" : "Data_superHD/Data_de",
+			"condition" : {
+				"type" : "variable",
+				"id" : "LANGUAGE",
+				"value" : "de"
+			}
+		},
+		{
+			"type" : "data",
+			"path" : "Data_superHD/Data_en",
+			"condition" : {
+				"type" : "variable",
+				"id" : "LANGUAGE",
+				"value" : "en"
+			}
+		},
+		{
+			"type" : "data",
+			"path" : "Data_superHD/Data_ru",
+			"condition" : {
+				"type" : "variable",
+				"id" : "LANGUAGE",
+				"value" : "ru"
+			}
+		},
+		{
 			"type" : "optional",
 			"path" : "Data/Ground",
 			"condition" : {
