@@ -1,0 +1,7 @@
+{
+	"format" : 1,
+	"description" : "DigglesHDmod: smooth ground transitions for the 256x256 ground textures and masks of this mod",
+	"values" : {
+		"ground.maskPixels" : 65536
+	}
+}
