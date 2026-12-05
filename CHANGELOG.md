@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [v0.4] - 2026-12-05
 ### Fixes
 - Ground transitions (e.g. between gravel and earth in caves) are blended softly again instead of ending in a hard, straight tile edge. The 14 ground masks are now 256x256 like the ground textures (#5).
 - Russian textures were shown in the end sequence of the German and English version (#7).
