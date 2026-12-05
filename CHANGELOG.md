@@ -13,7 +13,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - This changelog and a release workflow.
 
 ### Compatibility
-- Needs the mod EnginePatch.
+- Needs the mod EnginePatch 1.0 or later.
+- Needs DigglesModManager 1.4 or later. The config.json declares it (`modManagerVersion`), DigglesModManager 1.5 or later checks it.
 
 ## [v0.3] - 2020-12-15
 ### Fixes

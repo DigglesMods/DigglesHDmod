@@ -1,5 +1,6 @@
 {
 	"version" : "0.3",
+	"modManagerVersion" : ">=1.4",
 	"author" : "ZarfaZ",
 	
 	"name" :  {
@@ -166,6 +167,6 @@
 	],
 	
 	"dependencies" : [
-		{ "id" : "EnginePatch" }
+		{ "id" : "EnginePatch", "version" : ">=1.0" }
 	]
 }
